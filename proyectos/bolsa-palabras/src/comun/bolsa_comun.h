@@ -56,13 +56,22 @@ inline string leerArchivo(const string& ruta) {
     return ss.str();
 }
 
-// Devuelve el texto completo del libro. Si la fuente empieza con "http" se descarga con curl a
-// libro_<indice>.txt; si no, se trata de una ruta local (sirve para probar sin internet).
+// Devuelve el texto completo del libro. La fuente puede ser:
+//   - una URL con esquema (https://www.gutenberg.org/cache/epub/100/pg100.txt),
+//   - una URL SIN esquema (gutenberg.org/cache/epub/100/pg100.txt): se le antepone https://,
+//   - una ruta local que exista (sirve para probar sin internet).
+// Primero se revisa si es un archivo local; si no existe y no trae esquema, se asume URL.
 inline string obtenerTexto(const string& fuente, int indice) {
-    if (fuente.rfind("http", 0) != 0) return leerArchivo(fuente);
+    string url = fuente;
+    bool trae_esquema = fuente.rfind("http://", 0) == 0 || fuente.rfind("https://", 0) == 0;
+    if (!trae_esquema) {
+        ifstream local(fuente);
+        if (local.good()) return leerArchivo(fuente);
+        url = "https://" + fuente;
+    }
 
     // La URL se pasa a un shell: solo se aceptan caracteres seguros para evitar inyeccion.
-    for (char c : fuente) {
+    for (char c : url) {
         unsigned char u = (unsigned char)c;
         if (!(isalnum(u) || c == ':' || c == '/' || c == '.' || c == '-' || c == '_' || c == '~' ||
               c == '%' || c == '?' || c == '=' || c == '&')) {
@@ -74,9 +83,9 @@ inline string obtenerTexto(const string& fuente, int indice) {
     // Sin reintentos a proposito: Gutenberg bloquea temporalmente (503 con Retry-After, hasta
     // horas) a quien le hace muchas peticiones automaticas, e insistir alarga el bloqueo.
     string orden = "curl -sSL --fail --max-time 120 -A \"bolsa-palabras-itam\" -o " + temporal +
-                   " " + fuente;
+                   " " + url;
     if (system(orden.c_str()) != 0) {
-        cerr << "Fallo la descarga de " << fuente << "\n"
+        cerr << "Fallo la descarga de " << url << "\n"
              << "Si fue un 503, Gutenberg bloqueo temporalmente esta IP: espera (ver Retry-After) "
              << "y mientras tanto prueba con rutas locales (data/urls_locales.txt).\n";
         exit(1);
