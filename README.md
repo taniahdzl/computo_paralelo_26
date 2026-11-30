@@ -10,6 +10,7 @@ Apuntes, guías de estudio y proyectos del curso. Repositorio personal para repa
 | 02 | OpenMP (C++ básico, fork-join, parallel for, schedule, critical, reduction) | [02-notas.md](temas/02-open-mp/02-notas.md) | [OpenMP.pdf](temas/02-open-mp/OpenMP.pdf) |
 | 03 | DBSCAN paralelo (Proyecto Apertura) | [03-notas.md](temas/03-dbscan/03-notas.md) | [PDF](temas/03-dbscan/ProyectoApertura2026bDBSCAN.pdf) |
 | 04 | MPI (paso de mensajes, Send/Recv, Isend/Irecv, Bcast/Scatter/Gather/Reduce) | [04-mpi.md](temas/04-MPI/04-mpi.md) | [MPI.pdf](temas/04-MPI/MPI.pdf) |
+| 05 | Bolsa de palabras con MPI (Proyecto Clausura) | [05-notas.md](temas/05-bolsa-palabras/05-notas.md) | [PDF](<temas/Proyecto Clausura 2026a.pdf>) |
 
 > Actualiza esta tabla cada vez que agregues un tema nuevo.
 
@@ -27,6 +28,7 @@ Apuntes, guías de estudio y proyectos del curso. Repositorio personal para repa
 ## Proyectos
 
 - [**Proyecto Apertura — DBSCAN paralelo**](proyectos/dbscan/README.md): detección de ruido/outliers con OpenMP, serial + 2 versiones paralelas. Entrega: 20 de octubre de 2026.
+- [**Proyecto Clausura — Bolsa de palabras con MPI**](proyectos/bolsa-palabras/README.md): matriz de bolsa de palabras de k libros de Gutenberg, serial + MPI (trozos con `MPI_Alltoallv`). Reporte: [descripción del código](proyectos/bolsa-palabras/docs/descripcion-codigo.md) ([PDF](proyectos/bolsa-palabras/docs/descripcion-codigo.pdf)), [evaluación experimental](proyectos/bolsa-palabras/docs/evaluacion-experimental.md) ([PDF](proyectos/bolsa-palabras/docs/evaluacion-experimental.pdf)), [guion de la presentación](proyectos/bolsa-palabras/docs/presentacion.md). Entrega: 1 de diciembre de 2026.
 
 ## Pendientes
 

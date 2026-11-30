@@ -22,8 +22,8 @@ int main(int argc, char** argv) {
     vector<string> urls = leerUrls(ruta_urls);
     int k = (int)urls.size();
 
-    // Se miden dos tiempos: el total (con descarga) y solo el procesamiento. Cual se reporta como
-    // "el" tiempo es una decision por confirmar con el profesor (ver el README).
+    // Se miden dos tiempos: el total (con descarga), que es el que se usa para el speedup porque el
+    // programa descarga los libros, y solo el procesamiento (ver docs/descripcion-codigo.md, sec. 5).
     auto t0 = chrono::steady_clock::now();
     vector<string> textos(k);
     for (int i = 0; i < k; i++) textos[i] = obtenerTexto(urls[i], i);

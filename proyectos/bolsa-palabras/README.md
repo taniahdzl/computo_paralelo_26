@@ -29,19 +29,21 @@ la palabra en el libro.
 - **-1 punto** si el código paralelo no es más eficiente que el serial.
 - **-30% por cada día natural de retraso**. Entregar después de la hora de clase cuenta como un día más.
 
-## Decisiones abiertas (confirmar con el profesor o decidir y justificar)
+## Decisiones tomadas
 
-El enunciado no las define. Mientras no se confirmen, esto es lo que se asume:
+El enunciado no las define; se decidieron así y se justifican en
+[`docs/descripcion-codigo.md`](docs/descripcion-codigo.md):
 
-| Decisión | Se asume | Estado |
+| Decisión | Qué se hizo | Por qué |
 |---|---|---|
-| Orientación y formato del CSV | Encabezado con las palabras, una fila por libro (igual que la libreta) | Por confirmar |
-| Limpieza del texto | Minúsculas; palabra = 2 o más caracteres `a-z` o `0-9` (**solo ASCII**). `_` y letras con acento separan palabras. `validar_sklearn.py` usa el mismo patrón (`token_pattern`); con el patrón por defecto de sklearn la comparación nunca coincidiría, porque Gutenberg usa `_cursivas_` | Decidido (documentar) |
-| Palabras vacías (stopwords) | La libreta parece haberlas quitado antes de contar; el enunciado no las menciona | Por confirmar |
-| Encabezado y pie de Gutenberg | Se cuentan (en la libreta sí aparecen `project`, `gutenberg`, `ebook`) | Por confirmar |
-| Qué entra en el tiempo medido | Propuesta: métrica principal = total **con** descarga (el enunciado dice que el programa descarga los libros); se imprime también el tiempo solo de procesamiento. Solo el procesamiento (~0.1 s con 6 libros) deja muy poco margen para 1.2x por Amdahl (el CSV lo escribe el rank 0) | Por confirmar |
-| Cómo se imprime el speedup | Propuesta: `bolsa_mpi` corre en una sola ejecución la parte serial (rank 0) y luego la paralela, e imprime `T_serial`, `T_paralelo` y `T_serial / T_paralelo` | Por decidir |
-| Cómo descargar | `curl` desde el programa (`std::system`), o libcurl | Por decidir |
+| Formato del CSV | Encabezado con las palabras (orden alfabético), una fila por libro | Igual que el DataFrame de la libreta del enunciado |
+| Limpieza del texto | Minúsculas; palabra = 2 o más caracteres `a-z` o `0-9` (**solo ASCII**); `_` y acentos separan | Igual que `CountVectorizer` salvo `_`/acentos (Gutenberg usa `_cursivas_`); validado contra sklearn con `token_pattern` |
+| Palabras vacías (stopwords) | No se quitan | El enunciado no las menciona |
+| Encabezado y pie de Gutenberg | Se cuentan | En la libreta aparecen `project`, `gutenberg`, `ebook` |
+| Tiempo para el speedup | Total **con** descarga; también se imprime solo descarga y solo procesamiento | El enunciado dice que el programa descarga los libros |
+| Cómo se imprime el speedup | `bolsa_mpi` corre la serial (rank 0) y la paralela en la misma ejecución e imprime los dos tiempos y el cociente | Misma máquina y misma corrida |
+| Cómo descargar | `curl` con `std::system` | Sin dependencias extra al compilar |
+| Lenguaje | Solo C++ (se quitó la versión en Python) | Las diapositivas del curso y del proyecto son en C++ |
 
 ## Estructura
 
@@ -49,9 +51,11 @@ El enunciado no las define. Mientras no se confirmen, esto es lo que se asume:
 proyectos/bolsa-palabras/
 ├── README.md                          este archivo
 ├── docs/
-│   ├── descripcion-codigo.md          cómo funciona el código y por qué (diseño, MPI_Abort, etc.)
-│   ├── evaluacion-experimental.md     metodología, resultados y gráfica del speedup
-│   └── robustez-sin-libro-dominante.md  prueba aparte: speedup sin un libro grande en el corpus
+│   ├── descripcion-codigo.md/.pdf     REPORTE 1: cómo funciona el código y por qué, preguntas de defensa
+│   ├── evaluacion-experimental.md/.pdf  REPORTE 2: metodología, resultados, Amdahl, uso de IA
+│   ├── robustez-sin-libro-dominante.md  prueba aparte: speedup sin un libro grande en el corpus
+│   ├── presentacion.md                guion de la presentación y plan para la demo en vivo
+│   └── generar_pdf.R                  genera los .Rmd y .pdf a partir de los .md (Rscript generar_pdf.R)
 ├── src/
 │   ├── comun/bolsa_comun.h            funciones compartidas (descarga, conteo, vocabulario, CSV)
 │   ├── serial/bolsa_serial.cpp
@@ -103,8 +107,8 @@ mpirun -np 4 ./bolsa_mpi data/urls_espejo.txt salida_mpi.csv
 
 ## Checklist
 
-- [ ] Confirmar con el profesor las decisiones abiertas de arriba
-- [x] Versión serial validada contra `validar_sklearn.py` con archivos locales (falta con descarga real)
+- [x] Decisiones del enunciado tomadas y justificadas (tabla de arriba)
+- [x] Versión serial validada contra `validar_sklearn.py` con archivos locales; con descarga real, la paralela coincide con la serial en 12/12 corridas
 - [x] Comparar el CSV serial contra `data/validar_sklearn.py` (`bolsa_serial` solo, aparte de `bolsa_mpi`: idénticas, 23,655 palabras)
 - [x] Versión MPI funcionando para k libros y q procesos (probada con q = 1, 2, 3, 4, 6, 8 y 11 sobre 6 libros; q = 11 es el máximo de núcleos físicos en la máquina de prueba)
 - [x] Comparar el CSV de MPI contra el serial (`bolsa_mpi` lo hace al final de cada corrida; 35/35 corridas idénticas en el experimento de abajo)
@@ -114,7 +118,12 @@ mpirun -np 4 ./bolsa_mpi data/urls_espejo.txt salida_mpi.csv
 - [x] Descripción del código y evaluación experimental en `docs/` (`descripcion-codigo.md`, `evaluacion-experimental.md`, `robustez-sin-libro-dominante.md`); incluye la sección 3 con descarga real desde un espejo
 - [x] Verificar que los 7 números de libro son los correctos (leyendo el inicio de cada archivo en el espejo, 29/11; `gutenberg.org` seguía en 503)
 - [x] Corridas con descarga real desde un espejo de Gutenberg (`data/urls_espejo.txt`, 12 corridas, q = 1, 2, 4, 8): speedup total 1.58x / 2.69x / 3.87x, 12/12 matrices idénticas. En `docs/evaluacion-experimental.md`, sección 3
-- [x] `MPI_Abort` en vez de `exit()` para los errores dentro de la versión MPI (probado forzando un error real con `-np 4`: ver `docs/descripcion-codigo.md`, sección 5)
+- [x] `MPI_Abort` en vez de `exit()` para los errores dentro de la versión MPI (probado forzando un error real con `-np 4`: ver `docs/descripcion-codigo.md`, sección 4)
+- [x] Reporte en PDF (`docs/descripcion-codigo.pdf` y `docs/evaluacion-experimental.pdf`) y guion de la presentación (`docs/presentacion.md`)
+- [ ] Completar los ⚠️ de `docs/evaluacion-experimental.md` (datos de la máquina de Tamara y sección de uso de IA) y regenerar los PDF con `Rscript docs/generar_pdf.R`
+- [ ] Leer los dos reportes en equipo y practicar las preguntas de defensa (`docs/descripcion-codigo.md`, sección 6)
+- [ ] Decidir quién presenta cada parte y armar las diapositivas a partir de `docs/presentacion.md`
+- [ ] Ensayar la demo (`docs/presentacion.md`, "Plan para la demostración en vivo")
 - [ ] Entrega el martes 1 de diciembre de 2026, antes de la clase
 
 ## Calendario sugerido
