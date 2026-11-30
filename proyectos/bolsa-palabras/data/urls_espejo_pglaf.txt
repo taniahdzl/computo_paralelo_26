@@ -1,0 +1,11 @@
+# Respaldo de data/urls_espejo.txt: los mismos 7 libros desde gutenberg.pglaf.org (servidor de la
+# Project Gutenberg Literary Archive Foundation). Titulos verificados el 29/11/2026.
+# OJO: ese dia este servidor iba muy lento (~13 KB/s): pg100 (5.4 MB) no alcanza a bajar en los
+# 120 s de --max-time de curl. Usarlo solo si el espejo principal falla.
+https://gutenberg.pglaf.org/1/0/100/100-0.txt
+https://gutenberg.pglaf.org/1/5/2/1524/1524-0.txt
+https://gutenberg.pglaf.org/1/5/1/1513/1513-0.txt
+https://gutenberg.pglaf.org/1/5/1/1515/1515-0.txt
+https://gutenberg.pglaf.org/4/46/46-0.txt
+https://gutenberg.pglaf.org/9/98/98-0.txt
+https://gutenberg.pglaf.org/7/3/730/730-0.txt

@@ -1,0 +1,108 @@
+q=1 rep=1
+libros=7 procesos=1
+matrices serial y paralela identicas: si
+                      serial    paralelo   speedup
+descarga (s)       3.30535   3.28423   1.00643
+procesamiento (s)  0.293521   0.331828   0.884558
+  de ello, union serial en el proceso 0 (sumar + vocabulario + CSV): 0.077934 s
+TOTAL (s)          3.59887   3.61606   0.995246
+SPEEDUP (total, con descarga) = 0.995246
+q=1 rep=2
+libros=7 procesos=1
+matrices serial y paralela identicas: si
+                      serial    paralelo   speedup
+descarga (s)       3.22739   3.23997   0.996118
+procesamiento (s)  0.293121   0.333724   0.878334
+  de ello, union serial en el proceso 0 (sumar + vocabulario + CSV): 0.076464 s
+TOTAL (s)          3.52051   3.5737   0.985119
+SPEEDUP (total, con descarga) = 0.985119
+q=1 rep=3
+libros=7 procesos=1
+matrices serial y paralela identicas: si
+                      serial    paralelo   speedup
+descarga (s)       3.25668   3.31957   0.981053
+procesamiento (s)  0.302252   0.347365   0.870128
+  de ello, union serial en el proceso 0 (sumar + vocabulario + CSV): 0.081426 s
+TOTAL (s)          3.55893   3.66694   0.970545
+SPEEDUP (total, con descarga) = 0.970545
+q=2 rep=1
+libros=7 procesos=2
+matrices serial y paralela identicas: si
+                      serial    paralelo   speedup
+descarga (s)       3.26167   2.05244   1.58917
+procesamiento (s)  0.30438   0.214718   1.41758
+  de ello, union serial en el proceso 0 (sumar + vocabulario + CSV): 0.079273 s
+TOTAL (s)          3.56605   2.26716   1.57292
+SPEEDUP (total, con descarga) = 1.57292
+q=2 rep=2
+libros=7 procesos=2
+matrices serial y paralela identicas: si
+                      serial    paralelo   speedup
+descarga (s)       3.2397   2.00108   1.61897
+procesamiento (s)  0.301272   0.252302   1.19409
+  de ello, union serial en el proceso 0 (sumar + vocabulario + CSV): 0.087476 s
+TOTAL (s)          3.54097   2.25339   1.5714
+SPEEDUP (total, con descarga) = 1.5714
+q=2 rep=3
+libros=7 procesos=2
+matrices serial y paralela identicas: si
+                      serial    paralelo   speedup
+descarga (s)       3.25011   1.97491   1.6457
+procesamiento (s)  0.288823   0.230338   1.25391
+  de ello, union serial en el proceso 0 (sumar + vocabulario + CSV): 0.08486 s
+TOTAL (s)          3.53894   2.20525   1.60478
+SPEEDUP (total, con descarga) = 1.60478
+q=4 rep=1
+libros=7 procesos=4
+matrices serial y paralela identicas: si
+                      serial    paralelo   speedup
+descarga (s)       3.22252   1.12737   2.85843
+procesamiento (s)  0.304619   0.173615   1.75457
+  de ello, union serial en el proceso 0 (sumar + vocabulario + CSV): 0.086752 s
+TOTAL (s)          3.52714   1.30099   2.71112
+SPEEDUP (total, con descarga) = 2.71112
+q=4 rep=2
+libros=7 procesos=4
+matrices serial y paralela identicas: si
+                      serial    paralelo   speedup
+descarga (s)       3.24562   1.17138   2.77076
+procesamiento (s)  0.303363   0.176501   1.71876
+  de ello, union serial en el proceso 0 (sumar + vocabulario + CSV): 0.090412 s
+TOTAL (s)          3.54899   1.34788   2.63301
+SPEEDUP (total, con descarga) = 2.63301
+q=4 rep=3
+libros=7 procesos=4
+matrices serial y paralela identicas: si
+                      serial    paralelo   speedup
+descarga (s)       3.23053   1.12623   2.86844
+procesamiento (s)  0.338199   0.188225   1.79678
+  de ello, union serial en el proceso 0 (sumar + vocabulario + CSV): 0.10281 s
+TOTAL (s)          3.56873   1.31446   2.71499
+SPEEDUP (total, con descarga) = 2.71499
+q=8 rep=1
+libros=7 procesos=8
+matrices serial y paralela identicas: si
+                      serial    paralelo   speedup
+descarga (s)       3.35583   0.733114   4.57751
+procesamiento (s)  0.334628   0.16362   2.04515
+  de ello, union serial en el proceso 0 (sumar + vocabulario + CSV): 0.098631 s
+TOTAL (s)          3.69046   0.896734   4.11545
+SPEEDUP (total, con descarga) = 4.11545
+q=8 rep=2
+libros=7 procesos=8
+matrices serial y paralela identicas: si
+                      serial    paralelo   speedup
+descarga (s)       3.30462   0.733614   4.50458
+procesamiento (s)  0.340765   0.203577   1.67389
+  de ello, union serial en el proceso 0 (sumar + vocabulario + CSV): 0.140765 s
+TOTAL (s)          3.64539   0.937191   3.88969
+SPEEDUP (total, con descarga) = 3.88969
+q=8 rep=3
+libros=7 procesos=8
+matrices serial y paralela identicas: si
+                      serial    paralelo   speedup
+descarga (s)       3.25555   0.780965   4.16862
+procesamiento (s)  0.301654   0.205093   1.47082
+  de ello, union serial en el proceso 0 (sumar + vocabulario + CSV): 0.137689 s
+TOTAL (s)          3.5572   0.986058   3.6075
+SPEEDUP (total, con descarga) = 3.6075

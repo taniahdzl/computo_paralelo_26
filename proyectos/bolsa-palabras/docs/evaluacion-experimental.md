@@ -8,15 +8,16 @@ configuraciones probadas: la media va de **1.60x** en q = 2 hasta **2.56x** en q
 arriba del mínimo. Con q = 1 el speedup es ~1.0x (sin ganancia, como se espera: un solo proceso no
 tiene con quién repartir el trabajo). Una prueba de robustez aparte
 ([`robustez-sin-libro-dominante.md`](robustez-sin-libro-dominante.md)) confirma que el resultado
-no depende de tener un libro mucho más grande que los demás en el corpus. **Pendiente:** todo esto
-se midió con libros locales (sin red); falta una corrida con descarga real desde Project
-Gutenberg (bloqueada por mantenimiento del sitio al momento de escribir esto — ver el README).
+no depende de tener un libro mucho más grande que los demás en el corpus. **Con descarga real** (los 7 libros
+desde un espejo de Project Gutenberg, porque `gutenberg.org` estaba en mantenimiento) el speedup
+total es **1.58x** con q = 2, **2.69x** con q = 4 y **3.87x** con q = 8 (sección 3).
 
 | Archivo | Contenido |
 |---|---|
 | [`experiments/corridas_locales.txt`](../experiments/corridas_locales.txt) | Las 35 corridas crudas (salida de `bolsa_mpi`), una por `q` y repetición |
 | [`experiments/resultados_locales.csv`](../experiments/resultados_locales.csv) | Resumen: media, mínimo y máximo del speedup por `q` |
 | [`experiments/speedup_locales.png`](../experiments/speedup_locales.png) | Gráfica de esta tabla |
+| [`experiments/corridas_red.txt`](../experiments/corridas_red.txt), [`resultados_red.csv`](../experiments/resultados_red.csv), [`speedup_red.png`](../experiments/speedup_red.png) | Corridas con descarga real desde un espejo de Gutenberg (sección 3) |
 | [`robustez-sin-libro-dominante.md`](robustez-sin-libro-dominante.md) | Prueba aparte: ¿se mantiene el speedup sin un libro dominante en el corpus? |
 
 ## 1. Definición del experimento
@@ -108,13 +109,65 @@ es justo lo que predice la ley de Amdahl: con una parte serial fija (la unión, 
 techo al speedup que ningún aumento de `q` puede superar, y ese techo se nota más entre pocos
 procesos cuando el trabajo paralelizable total es chico.
 
-## 3. Qué falta (y por qué no está aquí)
+## 3. Corrida con descarga real desde un espejo de Project Gutenberg
 
-- **Descarga real desde Project Gutenberg**: el enunciado pide que los libros se descarguen
-  dinámicamente, así que una corrida con red real es necesaria para la entrega final. No se hizo
-  todavía: Gutenberg devolvió "Temporarily Down for Maintenance" (503, `Retry-After` de varias
-  horas) la primera vez que se intentó verificar las URLs. Cuando el sitio esté disponible, se
-  agregará una sección con esa corrida (una sola, para no arriesgar otro bloqueo por exceso de
-  peticiones) y su salida se guardará en `experiments/corridas_red.txt`.
-- **Verificación de las URLs de `data/urls.txt`**: por el mismo motivo, todavía no se confirmó
-  que las 7 URLs abren los libros correctos (ver README).
+`www.gutenberg.org` estuvo en mantenimiento (503 "Temporarily Down for Maintenance") del 24 al 29
+de noviembre de 2026, así que las URLs de `data/urls.txt` no se podían usar. Los mismos 7 libros se
+descargaron de un **espejo** de Project Gutenberg: [`data/urls_espejo.txt`](../data/urls_espejo.txt)
+(`mirrors.xmission.com`). El programa no cambia: recibe otro listado de URLs y descarga con `curl`
+igual que con `gutenberg.org`.
+
+- **Verificación de los libros:** se leyó el inicio de cada archivo del espejo; los 7 números
+  corresponden a los títulos esperados (Obras completas de Shakespeare, Hamlet, Romeo and Juliet,
+  The Merchant of Venice, A Christmas Carol, A Tale of Two Cities, Oliver Twist).
+- **Respaldo:** [`data/urls_espejo_pglaf.txt`](../data/urls_espejo_pglaf.txt) (servidor de la
+  fundación de Project Gutenberg). Ese día bajaba a ~13 KB/s: `pg100` no alcanzó a descargarse en
+  los 120 s de `--max-time` y el programa terminó los 4 procesos con `MPI_Abort`, como se diseñó
+  (sección 5 de `descripcion-codigo.md`).
+- **Diferencia con los libros locales:** los archivos del espejo (`<n>-0.txt`) empiezan
+  directamente en `*** START OF THE PROJECT GUTENBERG EBOOK ...`, sin el encabezado largo de
+  `pg<n>.txt`, así que el vocabulario no es idéntico al de `temas/pg100.txt`. Con los 7 libros la
+  matriz tiene **7 x 30,236**.
+
+**Condiciones:** MacBook Pro con Intel Core i9-9880H (8 núcleos físicos, 16 lógicos), Open MPI
+5.0.11, q = 1, 2, 4 y 8, **3 repeticiones** por q (cada corrida descarga los ~9 MB dos veces, una
+para la versión serial y otra para la paralela; se dejaron pocas repeticiones y una pausa de 3 s
+para no cargar al espejo). Script: [`experiments/correr_red.sh`](../experiments/correr_red.sh).
+
+| q | T_serial (s) | T_paralelo (s) | Speedup total (media) | mín – máx | Speedup de descarga (media) | Speedup de procesamiento (media) |
+|---|---|---|---|---|---|---|
+| 1 | 3.56 | 3.62 | 0.98 | 0.97 – 1.00 | 0.99 | 0.88 |
+| 2 | 3.55 | 2.24 | **1.58** | 1.57 – 1.60 | 1.62 | 1.29 |
+| 4 | 3.55 | 1.32 | **2.69** | 2.63 – 2.72 | 2.83 | 1.76 |
+| 8 | 3.63 | 0.94 | **3.87** | 3.61 – 4.12 | 4.42 | 1.73 |
+
+Las **12 de 12** corridas dieron matrices serial y paralela idénticas. Datos crudos en
+[`experiments/corridas_red.txt`](../experiments/corridas_red.txt), resumen en
+[`experiments/resultados_red.csv`](../experiments/resultados_red.csv) y gráfica en
+[`experiments/speedup_red.png`](../experiments/speedup_red.png).
+
+![Speedup con descarga real](../experiments/speedup_red.png)
+
+**Lectura:**
+
+- Con red, la descarga es ~90% del tiempo serial (3.3 de 3.6 s), así que el speedup total lo
+  decide sobre todo la descarga en paralelo: q procesos descargan libros distintos al mismo tiempo.
+- El speedup de descarga queda por debajo de q por **desbalance**: el reparto es por libro
+  (`i mod q`) y `pg100` pesa 5.4 MB de ~9 MB. Con q = 8 cada proceso descarga a lo más un libro y el
+  tiempo de la fase lo marca quien descarga `pg100`.
+- El speedup de procesamiento se queda en ~1.7x con q = 4 y q = 8 por la **unión serial** en el
+  proceso 0 (0.09 – 0.13 s, mayor que en las corridas locales porque el vocabulario es más grande:
+  30,236 palabras contra 23,655). Es el límite de Amdahl descrito en la sección 2.
+- **Posible sesgo a favor de la versión paralela:** la serial siempre corre primero, así que la
+  paralela podría encontrar los archivos ya en la caché del servidor espejo. No se midió; el tiempo
+  de descarga serial fue muy estable entre corridas (3.22 – 3.36 s), lo que sugiere que el efecto es
+  chico.
+
+Para repetir:
+
+```
+bash experiments/correr_red.sh                     # data/urls_espejo.txt, q = 1 2 4 8, 3 reps
+python3 experiments/analizar_corridas.py experiments/corridas_red.txt \
+    experiments/resultados_red.csv experiments/speedup_red.png \
+    "Bolsa de palabras: 7 libros de un espejo de Gutenberg"
+```

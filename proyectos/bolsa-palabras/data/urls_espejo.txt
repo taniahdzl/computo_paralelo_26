@@ -1,0 +1,21 @@
+# Los mismos 7 libros de data/urls.txt, pero desde un ESPEJO de Project Gutenberg.
+# Motivo: www.gutenberg.org respondia 503 ("Temporarily Down for Maintenance") del 24 al 29 de
+# noviembre de 2026. mirrors.xmission.com es uno de los espejos que lista Project Gutenberg y sirve
+# los mismos archivos. Respaldo: data/urls_espejo_pglaf.txt (servidor de la fundacion de Project
+# Gutenberg; mismas rutas, pero el 29/11/2026 bajaba a ~13 KB/s y curl se agotaba a los 120 s).
+#
+# Formato de las rutas en los espejos: los digitos del numero, menos el ultimo, son carpetas;
+# luego el numero y el archivo <numero>-0.txt (UTF-8). Ej.: 1524 -> 1/5/2/1524/1524-0.txt
+# OJO: estos archivos empiezan directo en "*** START OF THE PROJECT GUTENBERG EBOOK ..." (sin el
+# encabezado largo de pg<n>.txt), asi que el vocabulario cambia un poco respecto a pg100.txt.
+#
+# Titulos verificados el 29/11/2026 leyendo el inicio de cada archivo:
+https://mirrors.xmission.com/gutenberg/1/0/100/100-0.txt
+https://mirrors.xmission.com/gutenberg/1/5/2/1524/1524-0.txt
+https://mirrors.xmission.com/gutenberg/1/5/1/1513/1513-0.txt
+https://mirrors.xmission.com/gutenberg/1/5/1/1515/1515-0.txt
+https://mirrors.xmission.com/gutenberg/4/46/46-0.txt
+https://mirrors.xmission.com/gutenberg/9/98/98-0.txt
+https://mirrors.xmission.com/gutenberg/7/3/730/730-0.txt
+# 100 Obras completas de Shakespeare, 1524 Hamlet, 1513 Romeo and Juliet,
+# 1515 The Merchant of Venice, 46 A Christmas Carol, 98 A Tale of Two Cities, 730 Oliver Twist

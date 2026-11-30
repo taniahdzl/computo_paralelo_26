@@ -57,13 +57,17 @@ proyectos/bolsa-palabras/
 │   ├── serial/bolsa_serial.cpp
 │   └── mpi/bolsa_mpi.cpp              serial + paralelo en una corrida, imprime el speedup
 ├── data/
-│   ├── urls.txt                       listado de URLs de prueba
+│   ├── urls.txt                       listado de URLs de gutenberg.org (503 por mantenimiento al 29/11)
+│   ├── urls_espejo.txt                los mismos 7 libros desde un espejo (mirrors.xmission.com)
+│   ├── urls_espejo_pglaf.txt          respaldo: espejo de la fundación (muy lento el 29/11)
 │   ├── preparar_libros_locales.sh     corpus local con un libro dominante (sin red)
 │   ├── preparar_libros_parejos.sh     corpus local sin libro dominante (sin red)
 │   └── validar_sklearn.py             genera la matriz esperada con CountVectorizer para comparar
 └── experiments/
     ├── corridas_locales.txt, resultados_locales.csv, speedup_locales.png   experimento principal
     ├── corridas_parejo.txt, resultados_parejo.csv, speedup_parejo.png      prueba de robustez
+    ├── corridas_red.txt, resultados_red.csv, speedup_red.png               descarga real (espejo)
+    ├── correr_red.sh                  corre el experimento con descarga real
     └── analizar_corridas.py           resume un archivo de corridas en un CSV y una gráfica
 ```
 
@@ -77,6 +81,9 @@ g++ -O2 -std=c++17 src/serial/bolsa_serial.cpp -o bolsa_serial
 # MPI (Mac: brew install open-mpi; Ubuntu/WSL: sudo apt install openmpi-bin libopenmpi-dev)
 mpic++ -O2 -std=c++17 src/mpi/bolsa_mpi.cpp -o bolsa_mpi
 mpirun -np 4 ./bolsa_mpi data/urls.txt salida_mpi.csv   # tambien escribe salida_mpi.csv.serial.csv
+
+# mientras gutenberg.org responda 503, usar el espejo (mismos libros):
+mpirun -np 4 ./bolsa_mpi data/urls_espejo.txt salida_mpi.csv
 ```
 
 ## Notas para la versión MPI
@@ -102,11 +109,11 @@ mpirun -np 4 ./bolsa_mpi data/urls.txt salida_mpi.csv   # tambien escribe salida
 - [x] Versión MPI funcionando para k libros y q procesos (probada con q = 1, 2, 3, 4, 6, 8 y 11 sobre 6 libros; q = 11 es el máximo de núcleos físicos en la máquina de prueba)
 - [x] Comparar el CSV de MPI contra el serial (`bolsa_mpi` lo hace al final de cada corrida; 35/35 corridas idénticas en el experimento de abajo)
 - [x] Imprimir el tiempo serial, el tiempo paralelo y el speedup
-- [x] Speedup mayor a 1.2x en varias corridas seguidas — **con libros locales** (sin descarga real): media 1.6x–2.6x para q ≥ 2, peor repetición de 30 corridas = 1.44x. Ver [`docs/evaluacion-experimental.md`](docs/evaluacion-experimental.md) y, para el caso sin un libro dominante en el corpus, [`docs/robustez-sin-libro-dominante.md`](docs/robustez-sin-libro-dominante.md). Falta confirmar con descarga real (bloqueada por mantenimiento de Gutenberg, ver abajo)
+- [x] Speedup mayor a 1.2x en varias corridas seguidas — **con libros locales** (sin descarga real): media 1.6x–2.6x para q ≥ 2, peor repetición de 30 corridas = 1.44x. Ver [`docs/evaluacion-experimental.md`](docs/evaluacion-experimental.md) y, para el caso sin un libro dominante en el corpus, [`docs/robustez-sin-libro-dominante.md`](docs/robustez-sin-libro-dominante.md). Con descarga real desde un espejo: 1.58x–3.87x (ver abajo)
 - [x] Código documentado (comentarios que explican cada bloque y las decisiones de diseño, en `src/` y ampliado en `docs/descripcion-codigo.md`)
-- [x] Descripción del código y evaluación experimental en `docs/` (`descripcion-codigo.md`, `evaluacion-experimental.md`, `robustez-sin-libro-dominante.md`); falta la sección de descarga real una vez que Gutenberg esté disponible
-- [ ] Verificar que las 7 URLs de `data/urls.txt` abren el libro correcto (bloqueado: Gutenberg está en mantenimiento — 503 "Temporarily Down for Maintenance" la última vez que se intentó)
-- [ ] Una corrida con descarga real desde Gutenberg, documentada en `docs/evaluacion-experimental.md` y guardada en `experiments/corridas_red.txt`
+- [x] Descripción del código y evaluación experimental en `docs/` (`descripcion-codigo.md`, `evaluacion-experimental.md`, `robustez-sin-libro-dominante.md`); incluye la sección 3 con descarga real desde un espejo
+- [x] Verificar que los 7 números de libro son los correctos (leyendo el inicio de cada archivo en el espejo, 29/11; `gutenberg.org` seguía en 503)
+- [x] Corridas con descarga real desde un espejo de Gutenberg (`data/urls_espejo.txt`, 12 corridas, q = 1, 2, 4, 8): speedup total 1.58x / 2.69x / 3.87x, 12/12 matrices idénticas. En `docs/evaluacion-experimental.md`, sección 3
 - [x] `MPI_Abort` en vez de `exit()` para los errores dentro de la versión MPI (probado forzando un error real con `-np 4`: ver `docs/descripcion-codigo.md`, sección 5)
 - [ ] Entrega el martes 1 de diciembre de 2026, antes de la clase
 
