@@ -108,16 +108,16 @@ python3 experiments/analizar_corridas.py experiments/corridas_red.txt \
 
 ## 2. Equipo utilizado
 
-| | Experimentos A y B (máquina de Tamara) | Experimento C (Mac de Tania) |
-|---|---|---|
-| Equipo | No registrado | MacBook Pro (Intel) |
-| CPU | No registrado | Intel Core i9-9880H @ 2.30 GHz |
-| Núcleos físicos / lógicos | **11 / 22** (hyperthreading) | **8 / 16** (Hyper-Threading) |
-| Caché | No registrado | L2 de 256 KB por núcleo, L3 de 16 MB |
-| RAM | No registrado | 16 GB |
-| Sistema operativo | No registrado | macOS 26.6.2 (25G83) |
-| Compilador y MPI | No registrado | Apple clang 21.0.0 vía `mpic++`; Open MPI 5.0.11 (Homebrew) |
-| Red | No aplica (archivos locales) | Wi-Fi doméstico (velocidad no medida) |
+| Experimentos | (Mac) |
+|---|---|
+| Equipo | MacBook Pro (Intel) |
+| CPU | Intel Core i9-9880H @ 2.30 GHz |
+| Núcleos físicos / lógicos | **8 / 16** (Hyper-Threading) |
+| Caché | L2 de 256 KB por núcleo, L3 de 16 MB |
+| RAM | 16 GB |
+| Sistema operativo | macOS 26.6.2 (25G83) |
+| Compilador y MPI | Apple clang 21.0.0 vía `mpic++`; Open MPI 5.0.11 (Homebrew) |
+| Red | Wi-Fi doméstico (velocidad no medida) |
 
 Del equipo de Tamara solo se conoce el número de núcleos; el resto de los datos no se registró en su momento y no se reconstruye aquí para no inventarlo.
 
