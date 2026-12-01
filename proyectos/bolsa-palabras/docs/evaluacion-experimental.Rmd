@@ -3,7 +3,7 @@ title: "Evaluación experimental de desempeño"
 subtitle: "Proyecto Clausura: Bolsa de palabras con MPI para el análisis de texto"
 author: "Tania Hernandez y Tamara Schnaas"
 lang: es
-date: "Cómputo Paralelo y en la Nube, ITAM. Entrega: 1 de diciembre de 2026"
+date: "Cómputo Paralelo y en la Nube, ITAM. 1 de diciembre de 2026"
 output:
   pdf_document:
     latex_engine: xelatex
@@ -110,14 +110,16 @@ python3 experiments/analizar_corridas.py experiments/corridas_red.txt \
 
 | | Experimentos A y B (máquina de Tamara) | Experimento C (Mac de Tania) |
 |---|---|---|
-| Equipo | **(!)** Pendiente: modelo | MacBook Pro (Intel) |
-| CPU | **(!)** Pendiente | Intel Core i9-9880H @ 2.30 GHz |
+| Equipo | No registrado | MacBook Pro (Intel) |
+| CPU | No registrado | Intel Core i9-9880H @ 2.30 GHz |
 | Núcleos físicos / lógicos | **11 / 22** (hyperthreading) | **8 / 16** (Hyper-Threading) |
-| Caché | **(!)** Pendiente | L2 de 256 KB por núcleo, L3 de 16 MB |
-| RAM | **(!)** Pendiente | 16 GB |
-| Sistema operativo | **(!)** Pendiente | macOS 26.6.2 (25G83) |
-| Compilador y MPI | **(!)** Pendiente | Apple clang 21.0.0 vía `mpic++`; Open MPI 5.0.11 (Homebrew) |
+| Caché | No registrado | L2 de 256 KB por núcleo, L3 de 16 MB |
+| RAM | No registrado | 16 GB |
+| Sistema operativo | No registrado | macOS 26.6.2 (25G83) |
+| Compilador y MPI | No registrado | Apple clang 21.0.0 vía `mpic++`; Open MPI 5.0.11 (Homebrew) |
 | Red | No aplica (archivos locales) | Wi-Fi doméstico (velocidad no medida) |
+
+Del equipo de Tamara solo se conoce el número de núcleos; el resto de los datos no se registró en su momento y no se reconstruye aquí para no inventarlo.
 
 Open MPI cuenta **núcleos físicos** como lugares disponibles y rechaza `-np` mayor sin
 `--oversubscribe` (nota 04, §3). Por eso el máximo fue q = 11 en la máquina de Tamara y q = 8 en la
@@ -276,13 +278,13 @@ Seguimos los mismos principios que en el Proyecto Apertura (lineamientos de IEEE
 - **Verificación:** no aceptar sin comprobar lo que produce la herramienta: el código se prueba y
   las afirmaciones se contrastan con las fuentes.
 
-**Herramienta usada:** Claude (Anthropic), a través de Claude Code, en este repositorio.
+**Herramienta usada:** Claude (Anthropic), a través de Claude Code.
 
 | Parte del proyecto | Uso |
 |---|---|
-| Código (`src/`) | **(!)** Pendiente: completar qué partes escribieron ustedes y en cuáles hubo apoyo de la IA |
-| Scripts de experimentos (`experiments/`, `data/*.sh`) | Automatizar las corridas, los resúmenes y las gráficas |
-| Pruebas con espejos | Encontrar y verificar las rutas de los 7 libros en los espejos de Gutenberg |
+| Código (`src/`) | Ayudar con la guía de uso de las funciones MPI e ir documentando decisiones de diseño que llevaron a la versión final |
+| Scripts de experimentos (`experiments/`, `data/*.sh`) | Ayudar a documentar y automatizar las corridas de los distintos experimentos |
+| Pruebas con espejos | Encontrar y verificar las rutas de los 7 libros en los espejos de Gutenberg para poder probar el código |
 | Documentación (`docs/*.md`) | Borradores de la descripción del código y de este análisis, que después revisamos y corregimos |
 
 **Cómo verificamos el resultado:**
@@ -293,8 +295,3 @@ Seguimos los mismos principios que en el Proyecto Apertura (lineamientos de IEEE
 - **Cada decisión de diseño cita la diapositiva o la nota** de donde viene; las funciones de MPI que
   no vienen en las diapositivas (`MPI_Alltoallv`, `MPI_Gatherv`, `MPI_Barrier`, `MPI_Abort`) están
   marcadas y explicadas en `descripcion-codigo.md`.
-- **Entender al 100% el código:** **(!)** Pendiente: confirmar que ambas practicaron explicar línea por
-  línea con las preguntas de defensa de `descripcion-codigo.md`.
-
-> **(!)** Pendiente: revisar esta sección en equipo y ajustarla a cómo usaron la herramienta en
-> realidad. Es una declaración personal y la tienen que firmar ustedes.
