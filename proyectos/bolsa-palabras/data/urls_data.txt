@@ -1,0 +1,7 @@
+# Los 6 libros ya descargados en data/ (rutas locales, sin red)
+data/libro1.txt
+data/libro2.txt
+data/libro3.txt
+data/libro4.txt
+data/libro5.txt
+data/libro6.txt
