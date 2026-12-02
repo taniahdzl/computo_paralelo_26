@@ -23,10 +23,7 @@
 //      MPI_Gather (tamanos) + MPI_Gatherv (datos). El proceso 0 SUMA los conteos de cada libro,
 //      arma el vocabulario y escribe el CSV (esta parte es serial: Amdahl).
 //
-// Funciones compartidas con la version serial: ../comun/bolsa_comun.h
-
-#include <mpi.h>
-
+// Funciones compartidas con la version serial: ../comun/bolsa_comun.hß
 #include <cstring>
 
 #include "../comun/bolsa_comun.h"
